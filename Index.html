@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ooredoo Tunisia - Mobile & Internet Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #E20074;
+            --secondary: #6D2077;
+            --dark: #333;
+            --light: #f8f8f8;
+            --gray: #f0f0f0;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin-left: 10px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 5px 10px;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover, nav ul li a.active {
+            color: var(--primary);
+            background-color: rgba(226, 0, 116, 0.1);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 40px 0;
+            min-height: calc(100vh - 200px);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--dark);
+            color: white;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Services Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-grid, .offers-grid, .mobile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card, .offer-card, .mobile-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover, .offer-card:hover, .mobile-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .service-icon {
+            background-color: var(--primary);
+            color: white;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+        }
+
+        .service-content, .offer-content, .mobile-content {
+            padding: 25px;
+        }
+
+        .service-content h3, .offer-content h3, .mobile-content h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        /* Offers Section */
+        .offers {
+            background-color: var(--gray);
+            padding: 80px 0;
+        }
+
+        .offer-header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .offer-header h3 {
+            font-size: 24px;
+        }
+
+        .offer-price {
+            font-size: 36px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .offer-details {
+            padding: 25px;
+        }
+
+        .offer-details ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .offer-details ul li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .offer-details ul li:last-child {
+            border-bottom: none;
+        }
+
+        .offer-details ul li i {
+            color: var(--primary);
+            margin-right: 10px;
+        }
+
+        /* Mobile Section */
+        .mobile-card {
+            text-align: center;
+        }
+
+        .mobile-img {
+            height: 200px;
+            background-color: var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: var(--primary);
+        }
+
+        .mobile-price {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 15px 0;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .contact-info p {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .contact-info i {
+            margin-right: 10px;
+            color: var(--primary);
+            width: 20px;
+        }
+
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .contact-form button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--secondary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column h4 {
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            margin-right: 10px;
+            color: white;
+            transition: background-color 0.3s;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                padding: 20px;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav ul li {
+                margin: 10px 0;
+            }
+
+            .mobile-menu {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <!-- Ooredoo Logo -->
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjQwIiB2aWV3Qm94PSIwIDAgMTUwIDQwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMTUuODU3MSAyMC4wMDAxQzE1Ljg1NzEgMTcuNDU0NyAxNy4zNTcxIDE1Ljc3MzQgMTkuOTI4NiAxNS43NzM0QzIyLjUgMTUuNzczNCAyNCAxNy40NTQ3IDI0IDIwLjAwMDFDMjQgMjIuNTQ1NSAyMi41IDI0LjIyNjggMTkuOTI4NiAyNC4yMjY4QzE3LjM1NzEgMjQuMjI2OCAxNS44NTcxIDIyLjU0NTUgMTUuODU3MSAyMC4wMDAxWiIgZmlsbD0iI0UyMDA3NCIvPgo8cGF0aCBkPSJNMzEuNDI4NiAyMC4wMDAxQzMxLjQyODYgMTcuNDU0NyAzMi45Mjg2IDE1Ljc3MzQgMzUuNSAxNS43NzM0QzM4LjA3MTQgMTUuNzczNCAzOS41NzE0IDE3LjQ1NDcgMzkuNTcxNCAyMC4wMDAxQzM5LjU3MTQgMjIuNTQ1NSAzOC4wNzE0IDI0LjIyNjggMzUuNSAyNC4yMjY4QzMyLjkyODYgMjQuMjI2OCAzMS40Mjg2IDIyLjU0NTUgMzEuNDI4NiAyMC4wMDAxWiIgZmlsbD0iI0UyMDA3NCIvPgo8cGF0aCBkPSJNNDcgMTUuNzczNEg0NC4yMTQzVjI0LjIyNjhINDdWMTUuNzczNFoiIGZpbGw9IiNFMjAwNzQiLz4KPHBhdGggZD0iTTU0LjIxNDMgMTUuNzczNEg1MS40Mjg2VjI0LjIyNjhINTQuMjE0M1YxNS43NzM0WiIgZmlsbD0iI0UyMDA3NCIvPgo8cGF0aCBkPSJNNjEuNDI4NiAxNS43NzM0SDU4LjY0MjlWMjQuMjI2OEg2MS40Mjg2VjE1Ljc3MzRaIiBmaWxsPSIjRTIwMDc0Ii8+CjxwYXRoIGQ9Ik02OC42NDI5IDE1Ljc3MzRINjUuODU3MlYyNC4yMjY4SDY4LjY0MjlWMTUuNzczNFoiIGZpbGw9IiNFMjAwNzQiLz4KPHBhdGggZD0iTTc1Ljg1NzEgMTUuNzczM0g3My4wNzE0VjI0LjIyNjdINzUuODU3MVYxNS43NzMzWiIgZmlsbD0iI0UyMDA3NCIvPgo8cGF0aCBkPSJNODMuMDcxNCAxNS43NzMzSDgwLjI4NTdWMjQuMjI2N0g4My4wNzE0VjE1Ljc3MzNaIiBmaWxsPSIjRTIwMDc0Ii8+CjxwYXRoIGQ9Ik05MC4yODU3IDE1Ljc3MzNIODcuNVYyNC4yNjg2NjY3SDkwLjI4NTdWMTUuNzczM1oiIGZpbGw9IiNFMjAwNzQiLz4KPHBhdGggZD0iTTk3LjUgMTUuNzczM0g5NC43MTQzVjI0LjI2ODY2NjdIOTcuNVYxNS43NzMzWiIgZmlsbD0iI0UyMDA3NCIvPgo8cGF0aCBkPSJNMTA0LjcxNCAxNS43NzMzSDEwMS45MjlWMjQuMjY4NjY2N0gxMDQuNzE0VjE1Ljc3MzNaIiBmaWxsPSIjRTIwMDc0Ii8+CjxwYXRoIGQ9Ik0xMTEuOTI5IDE1Ljc3MzNIMTA3LjE0M1YyNC4yNjg2NjY3SDExMS45MjlWMTUuNzczM1oiIGZpbGw9IiNFMjAwNzQiLz4KPHBhdGggZD0iTTExOS4xNDMgMTUuNzczM0gxMTYuMzU3VjI0LjI2ODY2NjdoNS41NzJWMTUuNzczM1oiIGZpbGw9IiNFMjAwNzQiLz4KPC9zdmc+" alt="Ooredoo Logo">
+                <div class="logo-text">Tunisia</div>
+            </div>
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="internet">Internet Packs</a></li>
+                    <li><a href="#" class="nav-link" data-page="mobile">Mobile</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="mobile-menu" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <section id="home" class="page active">
+        <!-- Hero Section -->
+        <div class="hero">
+            <div class="container">
+                <h1>Welcome to Ooredoo Tunisia</h1>
+                <p>Experience the fastest mobile network and internet services in Tunisia with our exclusive offers and packages.</p>
+                <a href="#" class="btn nav-link" data-page="internet">View Our Offers</a>
+            </div>
+        </div>
+
+        <!-- Services Section -->
+        <div class="services">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Services</h2>
+                    <p>Discover our wide range of telecommunications services designed to meet all your needs</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Mobile Services</h3>
+                            <p>High-quality voice calls, SMS, and the fastest 4G/5G mobile data network across Tunisia.</p>
+                            <a href="#" class="btn btn-primary nav-link" data-page="mobile" style="margin-top: 15px;">Explore Mobile</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-wifi"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Internet Services</h3>
+                            <p>High-speed fiber optic and ADSL internet for homes and businesses with unlimited data.</p>
+                            <a href="#" class="btn btn-primary nav-link" data-page="internet" style="margin-top: 15px;">Explore Internet</a>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>TV Services</h3>
+                            <p>Enjoy the best selection of local and international channels with our IPTV service.</p>
+                            <a href="#" class="btn btn-primary" style="margin-top: 15px;">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internet Packs Page -->
+    <section id="internet" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Internet Packages</h2>
+                <p>Choose from our variety of internet packages tailored to your needs</p>
+            </div>
+            <div class="offers-grid">
+                <div class="offer-card">
+                    <div class="offer-header">
+                        <h3>Basic Internet</h3>
+                        <div class="offer-price">35 TND</div>
+                        <p>Per Month</p>
+                    </div>
+                    <div class="offer-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 20 Mbps Speed</li>
+                            <li><i class="fas fa-check"></i> 100 GB Data</li>
+                            <li><i class="fas fa-check"></i> Free Router</li>
+                            <li><i class="fas fa-check"></i> 24/7 Support</li>
+                        </ul>
+                        <button class="btn" style="width: 100%;">Subscribe Now</button>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-header">
+                        <h3>Premium Internet</h3>
+                        <div class="offer-price">60 TND</div>
+                        <p>Per Month</p>
+                    </div>
+                    <div class="offer-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 100 Mbps Speed</li>
+                            <li><i class="fas fa-check"></i> Unlimited Data</li>
+                            <li><i class="fas fa-check"></i> Free Installation</li>
+                            <li><i class="fas fa-check"></i> Wi-Fi Router Included</li>
+                        </ul>
+                        <button class="btn" style="width: 100%;">Subscribe Now</button>
+                    </div>
+                </div>
+                <div class="offer-card">
+                    <div class="offer-header">
+                        <h3>Fiber Premium</h3>
+                        <div class="offer-price">90 TND</div>
+                        <p>Per Month</p>
+                    </div>
+                    <div class="offer-details">
+                        <ul>
+                            <li><i class="fas fa-check"></i> 300 Mbps Speed</li>
+                            <li><i class="fas fa-check"></i> Unlimited Data</li>
+                            <li><i class="fas fa-check"></i> Free Installation</li>
+                            <li><i class="fas fa-check"></i> Premium Router</li>
+                        </ul>
+                        <button class="btn" style="width: 100%;">Subscribe Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mobile Page -->
+    <section id="mobile" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mobile Services</h2>
+                <p>Discover our mobile plans and devices</p>
+            </div>
+            <div class="mobile-grid">
+                <div class="mobile-card">
+                    <div class="mobile-img">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="mobile-content">
+                        <h3>Starter Pack</h3>
+                        <div class="mobile-price">15 TND/month</div>
+                        <p>Perfect for light users with basic needs</p>
+                        <ul style="text-align: left; margin: 15px 0;">
+                            <li><i class="fas fa-check"></i> 5GB Internet</li>
+                            <li><i class="fas fa-check"></i> Unlimited Calls</li>
+                            <li><i class="fas fa-check"></i> 100 SMS</li>
+                        </ul>
+                        <button class="btn">Subscribe Now</button>
+                    </div>
+                </div>
+                <div class="mobile-card">
+                    <div class="mobile-img">
+                        <i class="fas fa-sim-card"></i>
+                    </div>
+                    <div class="mobile-content">
+                        <h3>Premium Pack</h3>
+                        <div class="mobile-price">35 TND/month</div>
+                        <p>For heavy users who need more data</p>
+                        <ul style="text-align: left; margin: 15px 0;">
+                            <li><i class="fas fa-check"></i> 30GB Internet</li>
+                            <li><i class="fas fa-check"></i> Unlimited Calls</li>
+                            <li><i class="fas fa-check"></i> Unlimited SMS</li>
+                        </ul>
+                        <button class="btn">Subscribe Now</button>
+                    </div>
+                </div>
+                <div class="mobile-card">
+                    <div class="mobile-img">
+                        <i class="fas fa-mobile"></i>
+                    </div>
+                    <div class="mobile-content">
+                        <h3>Family Pack</h3>
+                        <div class="mobile-price">70 TND/month</div>
+                        <p>Share data with your family members</p>
+                        <ul style="text-align: left; margin: 15px 0;">
+                            <li><i class="fas fa-check"></i> 100GB Shared Data</li>
+                            <li><i class="fas fa-check"></i> 4 SIM Cards</li>
+                            <li><i class="fas fa-check"></i> Unlimited Calls</li>
+                        </ul>
+                        <button class="btn">Subscribe Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our customer service for any inquiries or support</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Ooredoo Tunisia</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Les Berges du Lac, Tunis, Tunisia</p>
+                    <p><i class="fas fa-phone"></i> +216 80 100 100</p>
+                    <p><i class="fas fa-envelope"></i> contact@ooredoo.tn</p>
+                    <p><i class="fas fa-clock"></i> Mon-Fri: 8:00 AM - 6:00 PM</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Your Email" required>
+                        <select required>
+                            <option value="" disabled selected>Select Service</option>
+                            <option value="internet">Internet Services</option>
+                            <option value="mobile">Mobile Services</option>
+                            <option value="tv">TV Services</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <textarea rows="5" placeholder="Your Message" required></textarea>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h4>Ooredoo Tunisia</h4>
+                    <p>Leading telecommunications provider in Tunisia, offering mobile, internet, and TV services to millions of customers.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="home">Home</a></li>
+                        <li><a href="#" class="nav-link" data-page="internet">Internet Packs</a></li>
+                        <li><a href="#" class="nav-link" data-page="mobile">Mobile</a></li>
+                        <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Services</h4>
+                    <ul>
+                        <li><a href="#" class="nav-link" data-page="mobile">Mobile Plans</a></li>
+                        <li><a href="#" class="nav-link" data-page="internet">Internet Services</a></li>
+                        <li><a href="#">TV Packages</a></li>
+                        <li><a href="#">Business Solutions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Store Locator</a></li>
+                        <li><a href="#">Coverage Map</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Ooredoo Tunisia. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove active class from all links and pages
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+                
+                // Add active class to clicked link
+                this.classList.add('active');
+                
+                // Show the corresponding page
+                const pageId = this.getAttribute('data-page');
+                document.getElementById(pageId).classList.add('active');
+                
+                // Close mobile menu if open
+                document.getElementById('nav-menu').classList.remove('show');
+            });
+        });
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu').addEventListener('click', function() {
+            const navMenu = document.getElementById('nav-menu');
+            navMenu.classList.toggle('show');
+        });
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will contact you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
